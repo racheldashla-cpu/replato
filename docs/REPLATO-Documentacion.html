@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>REPLATO — Documentación técnica y de pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --forest: #0b2e23;
+    --forest-2: #14523c;
+    --green: #1f6b4d;
+    --lime: #d8f27c;
+    --lime-soft: #eef8cf;
+    --amber: #ffb020;
+    --coral: #ff6b4a;
+    --cream: #f7f2e8;
+    --cream-2: #efe7d7;
+    --paper: #fffdf8;
+    --ink: #17251f;
+    --ink-soft: #42544b;
+    --ink-mute: #708078;
+    --line: #ded5c4;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; }
+
+  @page {
+    size: A4;
+    margin: 15mm 14mm 16mm;
+  }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Fraunces", Georgia, serif;
+    color: var(--forest);
+    line-height: 1.12;
+    margin: 0 0 8px;
+  }
+
+  h2 { font-size: 24pt; margin-top: 0; }
+  h3 { font-size: 15pt; margin-top: 20px; }
+  h4 { font-size: 12pt; margin-top: 14px; }
+
+  p { margin: 0 0 10px; color: var(--ink-soft); }
+  strong { color: var(--ink); }
+  em { color: var(--forest-2); }
+
+  a { color: var(--forest-2); text-decoration: none; }
+
+  ul, ol { margin: 0 0 12px; padding-left: 20px; color: var(--ink-soft); }
+  li { margin-bottom: 4px; }
+
+  code, pre {
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: 8.8pt;
+  }
+
+  code {
+    background: var(--cream-2);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 5px;
+    color: var(--forest);
+  }
+
+  pre {
+    background: var(--forest);
+    color: #eaf4e4;
+    border-radius: 12px;
+    padding: 14px 16px;
+    overflow: hidden;
+    white-space: pre-wrap;
+    line-height: 1.5;
+    margin: 10px 0 14px;
+  }
+
+  pre code { background: none; border: 0; color: inherit; padding: 0; }
+
+  .page {
+    background: var(--paper);
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 22mm 20mm;
+    box-shadow: 0 8px 40px rgba(11, 46, 35, 0.12);
+  }
+
+  .section { page-break-before: always; }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 8pt;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--green);
+    background: var(--lime-soft);
+    border: 1px solid #d9e8a6;
+    border-radius: 999px;
+    padding: 4px 10px;
+    margin-bottom: 10px;
+  }
+
+  .lead { font-size: 12pt; color: var(--ink-soft); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+  .card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    page-break-inside: avoid;
+  }
+
+  .card h3, .card h4 { margin-top: 0; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .card.dark {
+    background: var(--forest);
+    border-color: var(--forest);
+    color: #e9f2e8;
+  }
+  .card.dark h3, .card.dark h4 { color: var(--lime); }
+  .card.dark p, .card.dark li { color: #cfe0d5; }
+
+  .kpi {
+    background: var(--forest);
+    color: var(--cream);
+    border-radius: 14px;
+    padding: 12px 14px;
+    page-break-inside: avoid;
+  }
+  .kpi strong { display: block; color: var(--lime); font-family: "Fraunces", Georgia, serif; font-size: 22pt; line-height: 1; }
+  .kpi span { font-size: 8.4pt; color: #cfe0d5; }
+
+  .pill {
+    display: inline-block;
+    font-size: 8pt;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 3px 9px;
+    background: var(--cream-2);
+    border: 1px solid var(--line);
+    color: var(--forest);
+    margin: 0 4px 4px 0;
+  }
+  .pill.lime { background: var(--lime); border-color: #c3dc63; }
+  .pill.amber { background: #ffe6b3; border-color: #f2c46a; }
+  .pill.coral { background: #ffe0d8; border-color: #f3a891; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px;
+    font-size: 8.8pt;
+    page-break-inside: auto;
+  }
+  thead { background: var(--forest); color: var(--cream); }
+  th { text-align: left; padding: 8px 9px; font-weight: 700; font-size: 8.4pt; }
+  td { padding: 7px 9px; border-bottom: 1px solid var(--line); color: var(--ink-soft); vertical-align: top; }
+  tbody tr:nth-child(even) { background: #faf6ed; }
+  tr { page-break-inside: avoid; }
+  .check { color: #1b7a4b; font-weight: 800; text-align: center; }
+  .dash { color: #b3aa99; text-align: center; }
+
+  .quote {
+    border-left: 4px solid var(--amber);
+    background: #fff6e1;
+    padding: 12px 16px;
+    border-radius: 0 12px 12px 0;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 13pt;
+    color: var(--forest);
+    margin: 14px 0;
+    page-break-inside: avoid;
+  }
+
+  /* ---------- Portada ---------- */
+  .cover {
+    background: radial-gradient(circle at 80% 15%, #1b5c43 0, var(--forest) 46%, #061b14 100%);
+    color: var(--cream);
+    width: 210mm;
+    height: 297mm;
+    margin: 0 auto;
+    padding: 24mm 22mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    border: 1px solid rgba(216, 242, 124, 0.22);
+    right: -140px; top: -120px;
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,176,32,.18), transparent 68%);
+    left: -80px; bottom: 80px;
+  }
+  .cover-brand { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
+  .cover-mark {
+    width: 52px; height: 52px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(216,242,124,.3);
+    display: grid; place-items: center;
+  }
+  .cover-mark svg { width: 38px; height: 38px; }
+  .cover-word { font-family: "Fraunces", Georgia, serif; font-size: 24pt; letter-spacing: -0.02em; }
+  .cover-word span { color: var(--lime); }
+  .cover-main { position: relative; z-index: 1; }
+  .cover-kicker {
+    color: var(--lime);
+    font-size: 8.6pt;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    color: #fff;
+    font-size: 48pt;
+    max-width: 160mm;
+    margin-bottom: 14px;
+  }
+  .cover h1 em { color: var(--lime); font-style: normal; }
+  .cover-sub { color: #cfe0d5; font-size: 13pt; max-width: 145mm; margin-bottom: 26px; }
+  .cover-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cover-tags span {
+    border: 1px solid rgba(216,242,124,.34);
+    color: #eaf4e4;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 8.4pt;
+    font-weight: 600;
+  }
+  .cover-foot {
+    position: relative; z-index: 1;
+    border-top: 1px solid rgba(216,242,124,.2);
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    color: #a9c3b1;
+    font-size: 8.6pt;
+  }
+  .cover-foot strong { color: var(--cream); }
+
+  /* ---------- Índice ---------- */
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; margin-top: 16px; }
+  .toc a {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 2px;
+    border-bottom: 1px dashed var(--line);
+    color: var(--ink-soft);
+    font-size: 10pt;
+  }
+  .toc a span { color: var(--green); font-weight: 800; font-family: "Fraunces", Georgia, serif; }
+
+  /* ---------- Diagrama ---------- */
+  .arch {
+    background: var(--forest);
+    border-radius: 18px;
+    padding: 18px;
+    color: var(--cream);
+    page-break-inside: avoid;
+  }
+  .arch-row { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr; align-items: center; gap: 6px; margin-bottom: 12px; }
+  .arch-row:last-child { margin-bottom: 0; }
+  .arch-box {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(216,242,124,.26);
+    border-radius: 12px;
+    padding: 10px 12px;
+    min-height: 58px;
+  }
+  .arch-box strong { display: block; color: var(--lime); font-size: 9.5pt; }
+  .arch-box span { color: #cfe0d5; font-size: 7.8pt; line-height: 1.35; display: block; margin-top: 3px; }
+  .arch-arrow { text-align: center; color: var(--amber); font-size: 14pt; font-weight: 800; }
+  .arch-label {
+    color: #a9c3b1;
+    font-size: 7.6pt;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 800;
+    margin: 0 0 6px;
+  }
+
+  /* ---------- Capturas ---------- */
+  .shot {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    object-fit: cover;
+    object-position: top center;
+    page-break-inside: avoid;
+  }
+  .shot.desktop { aspect-ratio: 16 / 10; }
+  .shot.tablet { aspect-ratio: 4 / 5; }
+  .shot.mobile { aspect-ratio: 9 / 17.5; }
+  .shot-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 7.6pt;
+    font-weight: 700;
+    color: var(--ink-mute);
+    margin: 5px 2px 10px;
+  }
+  .gallery-desktop { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  .gallery-tablet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .gallery-mobile { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; }
+  .device-frame {
+    background: #0e211a;
+    border-radius: 18px;
+    padding: 10px;
+    page-break-inside: avoid;
+  }
+  .device-frame.desktop { border-radius: 12px; }
+  .device-frame .shot { border-color: rgba(255,255,255,.12); }
+  .device-frame .shot-label { color: #b9cdbf; margin-bottom: 0; padding: 4px 2px 0; }
+
+  .callout {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 10px;
+    background: var(--lime-soft);
+    border: 1px solid #d9e8a6;
+    border-radius: 12px;
+    padding: 11px 13px;
+    margin: 12px 0;
+    page-break-inside: avoid;
+  }
+  .callout .num {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--lime);
+    display: grid; place-items: center;
+    font-weight: 800;
+    font-size: 10pt;
+  }
+  .callout p { margin: 0; color: var(--forest); font-size: 9.4pt; }
+
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 12px 0 16px;
+  }
+  .flow-step {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px;
+    position: relative;
+  }
+  .flow-step b {
+    display: inline-grid;
+    place-items: center;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--lime);
+    font-size: 8pt;
+    margin-bottom: 6px;
+  }
+  .flow-step strong { display: block; font-size: 9pt; color: var(--forest); }
+  .flow-step span { font-size: 7.8pt; color: var(--ink-soft); }
+
+  .footer-note {
+    margin-top: 20px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 7.8pt;
+    color: var(--ink-mute);
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; margin: 0; padding: 0; width: auto; min-height: 0; }
+    .cover { margin: 0; width: auto; height: 267mm; border-radius: 0; }
+    .section { page-break-before: always; }
+    .no-print { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= PORTADA ================= -->
+<section class="cover">
+  <div class="cover-brand">
+    <span class="cover-mark">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M8 26c0 9.4 7.2 15 16 15s16-5.6 16-15" stroke="#D8F27C" stroke-width="4" stroke-linecap="round"/>
+        <path d="M24 22c0-8 6.5-13 13-13 0 8-5 13-13 13Z" fill="#FFB020"/>
+        <path d="M24 22c0-5-4-9-9-9 0 5 3.5 9 9 9Z" fill="#D8F27C"/>
+        <circle cx="24" cy="27" r="2.6" fill="#D8F27C"/>
+      </svg>
+    </span>
+    <div class="cover-word">replato<span>.</span></div>
+  </div>
+
+  <div class="cover-main">
+    <div class="cover-kicker">Documentación técnica y de pitch</div>
+    <h1>Lo que sobra para unos, es una <em>oportunidad</em> para otros.</h1>
+    <p class="cover-sub">Plataforma web de rescate de alimentos que conecta negocios, clientes y organizaciones sociales con tecnología, impacto medible y un modelo de negocio sostenible.</p>
+    <div class="cover-tags">
+      <span>Tecnología</span>
+      <span>Impacto social</span>
+      <span>Negocio</span>
+      <span>PHP + SQLite</span>
+      <span>API REST</span>
+      <span>Responsive</span>
+    </div>
+  </div>
+
+  <div class="cover-foot">
+    <div><strong>Proyecto académico</strong><br />Desarrollo web · REPLATO</div>
+    <div><strong>Entrega</strong><br />01 de diciembre de 2026</div>
+    <div><strong>Demo</strong><br />127.0.0.1:8124</div>
+  </div>
+</section>
+
+<!-- ================= ÍNDICE ================= -->
+<div class="page">
+  <span class="eyebrow">Contenido</span>
+  <h2>Índice del documento</h2>
+  <p class="lead">Este documento reúne el análisis, el diseño, la arquitectura, la evidencia de funcionamiento y el mapeo de la rúbrica del proyecto REPLATO.</p>
+
+  <div class="toc">
+    <a href="#problema"><span>01</span> Problema y objetivos</a>
+    <a href="#usuarios"><span>02</span> Usuarios y roles</a>
+    <a href="#modulos"><span>03</span> Módulos y pantallas</a>
+    <a href="#arquitectura"><span>04</span> Arquitectura y stack</a>
+    <a href="#datos"><span>05</span> Modelo de datos</a>
+    <a href="#api"><span>06</span> API REST</a>
+    <a href="#validaciones"><span>07</span> Validaciones y permisos</a>
+    <a href="#negocio"><span>08</span> Innovación y modelo de negocio</a>
+    <a href="#responsive"><span>09</span> Evidencia responsive</a>
+    <a href="#pruebas"><span>10</span> Pruebas funcionales</a>
+    <a href="#rubrica"><span>11</span> Mapeo de la rúbrica</a>
+    <a href="#ejecutar"><span>12</span> Cómo ejecutar y cuentas demo</a>
+  </div>
+
+  <div class="grid-4" style="margin-top:22px">
+    <div class="kpi"><strong>6</strong><span>módulos funcionales</span></div>
+    <div class="kpi"><strong>9</strong><span>pantallas navegables</span></div>
+    <div class="kpi"><strong>19</strong><span>endpoints REST</span></div>
+    <div class="kpi"><strong>4</strong><span>roles con permisos</span></div>
+  </div>
+
+  <div class="quote">“No es una app para vender comida barata. Es infraestructura para que el excedente encuentre a quien lo necesita, con datos y confianza.”</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>Resumen ejecutivo</h4>
+      <p>REPLATO convierte el excedente diario de panaderías, restaurantes, cafeterías y supermercados en paquetes sorpresa de precio reducido y en donaciones verificables. El negocio publica en menos de dos minutos; el cliente reserva y recoge con QR; la organización recibe alimentos con controles de conservación y trazabilidad.</p>
+      <p>La plataforma demuestra el ciclo completo: publicación, reserva, pago simulado, recogida, impacto y donación. Cada acción actualiza métricas reales de kilos rescatados, platos equivalentes y CO₂ evitado.</p>
+    </div>
+    <div class="card dark">
+      <h4>La tesis en una frase</h4>
+      <p>El desperdicio no es un problema de comida: es un problema de conexión, confianza y logística. REPLATO conecta los tres con una experiencia simple y medible.</p>
+      <p style="margin-bottom:0"><span class="pill lime">Marketplace</span><span class="pill lime">QR</span><span class="pill lime">Impacto</span><span class="pill lime">Donaciones</span></p>
+    </div>
+  </div>
+
+  <div class="footer-note"><span>REPLATO · Documentación técnica</span><span>01/12/2026</span></div>
+</div>
+
+<!-- ================= 01 PROBLEMA ================= -->
+<div class="page section" id="problema">
+  <span class="eyebrow">01 · Análisis</span>
+  <h2>Problema y objetivos</h2>
+
+  <div class="grid-2">
+    <div>
+      <h3>El problema</h3>
+      <p>Cada día, negocios de comida desechan productos aptos porque no alcanzaron a venderlos. El costo no es solo económico: también es ambiental y social. Al mismo tiempo, miles de personas buscan comida más económica y organizaciones sociales necesitan abastecer comedores y hogares.</p>
+      <p>La brecha no es la cantidad de comida, sino la <strong>falta de un canal confiable</strong> para publicar, reservar, entregar y medir ese excedente.</p>
+
+      <h3>La oportunidad</h3>
+      <ul>
+        <li>Los negocios recuperan parte del costo y atraen nuevos clientes.</li>
+        <li>Los clientes acceden a comida de calidad con descuentos de 50–70%.</li>
+        <li>Las organizaciones reciben donaciones con estándares de conservación.</li>
+        <li>La ciudad reduce residuos y emisiones asociadas.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card dark">
+        <h3 style="margin-top:0">Objetivo general</h3>
+        <p>Diseñar y construir una plataforma web responsive que conecte excedentes de comida con clientes y organizaciones, con persistencia real, roles, validaciones, API REST y evidencia de impacto.</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h4>Objetivos específicos</h4>
+        <ol>
+          <li>Permitir que un negocio publique, pause y elimine excedentes.</li>
+          <li>Permitir que un cliente reserve y recoja con un código QR único.</li>
+          <li>Calcular y visualizar el impacto de cada pedido y donación.</li>
+          <li>Habilitar donaciones con controles de conservación y trazabilidad.</li>
+          <li>Demostrar un modelo de ingresos con comisiones y suscripciones.</li>
+          <li>Cumplir los requisitos técnicos y de documentación del brief.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <h3>Indicadores que mide la demo</h3>
+  <div class="grid-4">
+    <div class="kpi"><strong>kg</strong><span>alimentos rescatados</span></div>
+    <div class="kpi"><strong>🍽</strong><span>platos equivalentes</span></div>
+    <div class="kpi"><strong>CO₂</strong><span>emisiones evitadas</span></div>
+    <div class="kpi"><strong>%</strong><span>índice de rescate por negocio</span></div>
+  </div>
+
+  <div class="callout">
+    <span class="num">✓</span>
+    <p><strong>Supuesto de impacto:</strong> 1 kg de alimento rescatado ≈ 2,4 platos y ≈ 2,5 kg de CO₂ evitado. Son valores de referencia para la demo académica y se muestran de forma transparente en la interfaz.</p>
+  </div>
+
+  <div class="footer-note"><span>01 · Problema y objetivos</span><span>REPLATO</span></div>
+</div>
+
+<!-- ================= 02 USUARIOS ================= -->
+<div class="page section" id="usuarios">
+  <span class="eyebrow">02 · Diseño</span>
+  <h2>Usuarios y roles</h2>
+  <p class="lead">La plataforma tiene cuatro roles. Cada uno ve solo lo que necesita y la API revalida los permisos en el servidor.</p>
+
+  <table>
+    <thead>
+      <tr><th style="width:17%">Rol</th><th style="width:26%">Necesidad principal</th><th>Qué puede hacer</th><th style="width:18%">Cuenta demo</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Cliente</strong></td>
+        <td>Comprar comida rica a menor precio y sentirse parte del cambio.</td>
+        <td>Explorar el mercado, filtrar, reservar, ver QR, recoger, cancelar y revisar su impacto personal.</td>
+        <td><code>cliente@replato.co</code></td>
+      </tr>
+      <tr>
+        <td><strong>Negocio</strong></td>
+        <td>Recuperar parte del costo del excedente sin operación compleja.</td>
+        <td>Publicar, pausar y eliminar ofertas; ver pedidos, índice de rescate y alertas; donar alimentos.</td>
+        <td><code>negocio@replato.co</code></td>
+      </tr>
+      <tr>
+        <td><strong>Organización</strong></td>
+        <td>Recibir alimentos aptos con garantías de conservación.</td>
+        <td>Ver solicitudes, consultar donaciones y avanzar la trazabilidad de la entrega.</td>
+        <td><code>ong@replato.co</code></td>
+      </tr>
+      <tr>
+        <td><strong>Administrador</strong></td>
+        <td>Supervisar la operación y apoyar a los negocios.</td>
+        <td>Ver el panel, cambiar de negocio, publicar, reservar, donar y avanzar etapas.</td>
+        <td><code>admin@replato.co</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>Reglas de acceso</h4>
+      <ul>
+        <li>Sin sesión, el mercado, el impacto, las donaciones y los planes son públicos.</li>
+        <li>El panel del negocio exige rol <code>business</code> o <code>admin</code>.</li>
+        <li>Reservar exige una cuenta autenticada.</li>
+        <li>Publicar y donar exigen rol de negocio o administrador.</li>
+        <li>La API responde <code>401</code> sin token y <code>403</code> si el rol no alcanza.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Experiencia de sesión</h4>
+      <p>El header muestra el avatar, el nombre, el rol y un menú con “Ir a mi espacio”, “Cambiar de cuenta” y “Cerrar sesión”. En móvil, la cuenta aparece dentro del menú lateral.</p>
+      <p>La pantalla <code>#/acceder</code> combina un formulario validado con cuatro tarjetas de acceso demo para la presentación.</p>
+    </div>
+  </div>
+
+  <div class="footer-note"><span>02 · Usuarios y roles</span><span>Cuatro roles, una sola plataforma</span></div>
+</div>
+
+<!-- ================= 03 MODULOS ================= -->
+<div class="page section" id="modulos">
+  <span class="eyebrow">03 · Alcance</span>
+  <h2>Módulos y pantallas</h2>
+  <p class="lead">Seis módulos funcionales y nueve pantallas cubren de sobra el mínimo de cuatro módulos y cinco pantallas del brief.</p>
+
+  <table>
+    <thead><tr><th style="width:4%">#</th><th style="width:22%">Módulo</th><th style="width:20%">Pantalla</th><th>Funciones clave</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Autenticación y roles</strong></td><td><code>#/acceder</code></td><td>Login validado, cuentas demo, sesión persistente, cierre de sesión y perfil.</td></tr>
+      <tr><td>2</td><td><strong>Marketplace</strong></td><td><code>#/mercado</code></td><td>Búsqueda, filtros, orden, detalle, descuento, ahorro y reserva.</td></tr>
+      <tr><td>3</td><td><strong>Reservas y recogida</strong></td><td><code>#/pedidos</code></td><td>Tabs, QR, código de respaldo, cancelar, repetir y estado del pedido.</td></tr>
+      <tr><td>4</td><td><strong>Panel del negocio</strong></td><td><code>#/panel</code></td><td>CRUD de ofertas, alertas, pedidos recientes, índice de rescate y control de acceso.</td></tr>
+      <tr><td>5</td><td><strong>Impacto</strong></td><td><code>#/impacto</code></td><td>KPIs, series, categorías, impacto personal y reporte CSV.</td></tr>
+      <tr><td>6</td><td><strong>Donaciones</strong></td><td><code>#/donaciones</code></td><td>Solicitudes, controles de conservación, código y trazabilidad en cuatro etapas.</td></tr>
+      <tr><td>7</td><td><strong>Planes y negocio</strong></td><td><code>#/planes</code></td><td>Comisiones, suscripciones, calculadora y elevator pitch.</td></tr>
+      <tr><td>8</td><td><strong>Inicio y pitch</strong></td><td><code>#/</code></td><td>Problema, cómo funciona, módulos, innovaciones y llamado a la acción.</td></tr>
+      <tr><td>9</td><td><strong>Control de acceso</strong></td><td><code>#/panel</code></td><td>Mensaje de permiso según el rol y acceso a la cuenta correcta.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Flujo del cliente</h3>
+  <div class="flow">
+    <div class="flow-step"><b>1</b><strong>Explora</strong><span>Filtra por categoría y compara precio, ahorro y recogida.</span></div>
+    <div class="flow-step"><b>2</b><strong>Reserva</strong><span>Elige cantidad y nombre de quien recoge.</span></div>
+    <div class="flow-step"><b>3</b><strong>Recoge</strong><span>Muestra el QR o el código de respaldo.</span></div>
+    <div class="flow-step"><b>4</b><strong>Mide</strong><span>El pedido suma kilos, platos y CO₂ evitado.</span></div>
+  </div>
+
+  <h3>Flujo del negocio</h3>
+  <div class="flow">
+    <div class="flow-step"><b>1</b><strong>Publica</strong><span>Título, contenido, precio, cantidad, peso y horario.</span></div>
+    <div class="flow-step"><b>2</b><strong>Gestiona</strong><span>Pausa, reactiva o elimina la publicación.</span></div>
+    <div class="flow-step"><b>3</b><strong>Alerta</strong><span>Envía una notificación a los clientes.</span></div>
+    <div class="flow-step"><b>4</b><strong>Mide</strong><span>Consulta su índice de rescate y pedidos.</span></div>
+  </div>
+
+  <h3>Flujo de donaciones</h3>
+  <div class="flow">
+    <div class="flow-step"><b>1</b><strong>Solicita</strong><span>La organización publica su necesidad.</span></div>
+    <div class="flow-step"><b>2</b><strong>Dona</strong><span>El negocio elige y registra el excedente.</span></div>
+    <div class="flow-step"><b>3</b><strong>Verifica</strong><span>Frío, empaque y fecha son obligatorios.</span></div>
+    <div class="flow-step"><b>4</b><strong>Traza</strong><span>Publicada → Aceptada → En camino → Entregada.</span></div>
+  </div>
+
+  <div class="footer-note"><span>03 · Módulos y pantallas</span><span>6 módulos · 9 pantallas</span></div>
+</div>
+
+<!-- ================= 04 ARQUITECTURA ================= -->
+<div class="page section" id="arquitectura">
+  <span class="eyebrow">04 · Ingeniería</span>
+  <h2>Arquitectura y stack</h2>
+  <p class="lead">Frontend vanilla + API REST en PHP con arquitectura MVC y SQLite. Sin dependencias externas obligatorias.</p>
+
+  <div class="arch">
+    <p class="arch-label">Navegador · frontend responsive</p>
+    <div class="arch-row">
+      <div class="arch-box"><strong>index.html</strong><span>Shell, header, footer, navegación y punto de montaje <code>#app</code>.</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box"><strong>Vistas JS</strong><span>Un archivo por módulo: home, market, orders, panel, impact, donations, plans y auth.</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box"><strong>Core + estado</strong><span>Router hash, sesión, componentes, modales, toasts, QR y persistencia local.</span></div>
+    </div>
+    <p class="arch-label" style="margin-top:14px">Transporte</p>
+    <div class="arch-row" style="grid-template-columns:1fr 34px 1fr;">
+      <div class="arch-box"><strong>assets/api.js</strong><span>Cliente REST. Usa <code>fetch</code> si hay API; si no, adaptador localStorage con el mismo contrato.</span></div>
+      <div class="arch-arrow">⇄</div>
+      <div class="arch-box"><strong>JSON + HTTP</strong><span>GET, POST, PATCH y DELETE. Respuestas <code>{ok, ...}</code> o <code>{ok:false, error, message, details}</code>.</span></div>
+    </div>
+    <p class="arch-label" style="margin-top:14px">Servidor · PHP 8</p>
+    <div class="arch-row">
+      <div class="arch-box"><strong>server.php</strong><span>Router del servidor embebido: estáticos y <code>/api</code>.</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box"><strong>Controllers</strong><span>Auth, Offer, Order, Donation, Impact y Notification. Validan rol, datos y estado.</span></div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box"><strong>Models + PDO</strong><span>Business, Offer, Order, Donation, Notification e Impact sobre SQLite.</span></div>
+    </div>
+    <p class="arch-label" style="margin-top:14px">Datos</p>
+    <div class="arch-row" style="grid-template-columns:1fr 34px 1fr;">
+      <div class="arch-box"><strong>SQLite</strong><span><code>api/data/replato.sqlite</code> se crea y se siembra desde <code>seed.json</code>.</span></div>
+      <div class="arch-arrow">⇄</div>
+      <div class="arch-box"><strong>MySQL / PostgreSQL</strong><span>Mismo esquema y PDO: solo cambia el DSN en <code>api/core/Database.php</code>.</span></div>
+    </div>
+  </div>
+
+  <h3>Decisiones y justificación</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>¿Por qué PHP + SQLite?</h4>
+      <p>El brief permite PHP/SQL y MySQL/PostgreSQL/SQLite. SQLite elimina la instalación de un motor para la demo, pero el acceso es PDO y el esquema es portable. La separación en modelos y controladores mantiene el MVC.</p>
+    </div>
+    <div class="card">
+      <h4>¿Por qué no Bootstrap, Laravel o Chart.js?</h4>
+      <p>Son opciones del brief, no obligaciones simultáneas. Se construyó un design system propio, un router y componentes equivalentes (modales, toasts, tabs, gráficos SVG/CSS e iconos inline). Esto reduce dependencias y demuestra dominio de HTML, CSS y JavaScript.</p>
+    </div>
+  </div>
+
+  <h3>Estructura de archivos</h3>
+  <pre><code>index.html                 shell de la SPA
+assets/styles.css          design system responsive
+assets/data.js             semilla de la demo (versión 4)
+assets/core.js             estado, router, sesión, componentes
+assets/config.js           detección servidor/local
+assets/api.js              cliente REST + adaptador local
+assets/view-*.js           vistas por módulo
+server.php                 router para php -S
+api/index.php              front controller + CORS
+api/core/                  ApiException, Response, Database, Auth, Router
+api/models/                acceso a datos por entidad
+api/controllers/           permisos y casos de uso
+api/data/seed.json         datos iniciales
+api/data/replato.sqlite    base local (ignorada por Git)</code></pre>
+
+  <div class="footer-note"><span>04 · Arquitectura y stack</span><span>MVC + REST + doble persistencia</span></div>
+</div>
+
+<!-- ================= 05 DATOS ================= -->
+<div class="page section" id="datos">
+  <span class="eyebrow">05 · Datos</span>
+  <h2>Modelo de datos</h2>
+  <p class="lead">Ocho tablas normalizadas con claves foráneas, índices y datos semilla. Las contraseñas usan <code>password_hash()</code>.</p>
+
+  <table>
+    <thead><tr><th style="width:18%">Tabla</th><th style="width:44%">Campos principales</th><th>Relaciones y notas</th></tr></thead>
+    <tbody>
+      <tr><td><code>accounts</code></td><td>id, role, name, email, password_hash, business_id, org_id</td><td>1→N sesiones y pedidos. Rol: client, business, nonprofit, admin.</td></tr>
+      <tr><td><code>sessions</code></td><td>token, account_id, created_at, expires_at</td><td>Token Bearer con vencimiento.</td></tr>
+      <tr><td><code>businesses</code></td><td>id, name, category, rating, address, plan, verified</td><td>1→N offers.</td></tr>
+      <tr><td><code>offers</code></td><td>id, business_id, title, contents, original_price, price, total, remaining, pickup_*, active, kg</td><td>N→1 businesses; 1→N orders. Índices por negocio y estado.</td></tr>
+      <tr><td><code>orders</code></td><td>id, code, offer_id, account_id, qty, total, kg, status, picked_at</td><td>N→1 offers/accounts. Estados: reserved, picked, cancelled.</td></tr>
+      <tr><td><code>donation_requests</code></td><td>id, org, need, kg, pledged, people, deadline, urgent, verified</td><td>1→N donations.</td></tr>
+      <tr><td><code>donations</code></td><td>id, code, business_id, request_id, kg, items, conservation, stage</td><td>N→1 businesses/requests. Etapas 0–3.</td></tr>
+      <tr><td><code>notifications</code></td><td>id, icon, title, body, link, read, created_at</td><td>Actividad de la demo.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-3">
+    <div class="card">
+      <h4>Integridad</h4>
+      <p>Claves primarias textuales, <code>UNIQUE</code> en correo, código de pedido y código de donación. <code>ON DELETE CASCADE</code> en sesiones y ofertas.</p>
+    </div>
+    <div class="card">
+      <h4>Semilla</h4>
+      <p>4 cuentas, 8 negocios, 10 ofertas, 61 pedidos, 4 solicitudes y 3 donaciones iniciales. La fecha se calcula al sembrar para que la demo siempre se vea vigente.</p>
+    </div>
+    <div class="card">
+      <h4>Portabilidad</h4>
+      <p>El esquema usa SQL estándar. Para MySQL o PostgreSQL se ajusta el DSN y los tipos; los modelos no cambian.</p>
+    </div>
+  </div>
+
+  <h3>Estados y transiciones</h3>
+  <table>
+    <thead><tr><th>Entidad</th><th>Estado inicial</th><th>Transición válida</th><th>Regla</th></tr></thead>
+    <tbody>
+      <tr><td>Oferta</td><td>active = 1</td><td>active ⇄ 0</td><td>Solo el dueño o admin; no se elimina si tiene pedidos activos (regla de demo).</td></tr>
+      <tr><td>Pedido</td><td>reserved</td><td>picked / cancelled</td><td>Solo desde reserved; cancelar devuelve el cupo.</td></tr>
+      <tr><td>Donación</td><td>stage 0</td><td>0 → 1 → 2 → 3</td><td>No se avanza una entrega ya completa.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer-note"><span>05 · Modelo de datos</span><span>8 tablas · PDO · SQLite</span></div>
+</div>
+
+<!-- ================= 06 API ================= -->
+<div class="page section" id="api">
+  <span class="eyebrow">06 · Integración</span>
+  <h2>API REST</h2>
+  <p class="lead">Contrato uniforme, tokens Bearer y errores con código HTTP. El mismo cliente funciona contra PHP o contra localStorage.</p>
+
+  <div class="grid-2">
+    <div>
+      <h4>Respuesta exitosa</h4>
+      <pre><code>{
+  "ok": true,
+  "offer": {
+    "id": "o2",
+    "title": "Caja dulce del día",
+    "price": 9900,
+    "remaining": 2
+  }
+}</code></pre>
+    </div>
+    <div>
+      <h4>Respuesta de error</h4>
+      <pre><code>{
+  "ok": false,
+  "error": "Cupos insuficientes.",
+  "message": "Cupos insuficientes.",
+  "details": null
+}</code></pre>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:9%">Método</th><th style="width:27%">Ruta</th><th style="width:17%">Auth</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill">GET</span></td><td><code>/api/health</code></td><td>Público</td><td>Estado, motor y conteos de la base.</td></tr>
+      <tr><td><span class="pill">POST</span></td><td><code>/api/auth/login</code></td><td>Público</td><td>Valida correo/contraseña y devuelve token.</td></tr>
+      <tr><td><span class="pill">POST</span></td><td><code>/api/auth/logout</code></td><td>Bearer</td><td>Invalida la sesión.</td></tr>
+      <tr><td><span class="pill">GET</span></td><td><code>/api/auth/me</code></td><td>Bearer</td><td>Cuenta de la sesión actual.</td></tr>
+      <tr><td><span class="pill">GET</span></td><td><code>/api/businesses</code></td><td>Público</td><td>Negocios aliados.</td></tr>
+      <tr><td><span class="pill">GET</span></td><td><code>/api/offers</code></td><td>Público</td><td>Ofertas activas del mercado.</td></tr>
+      <tr><td><span class="pill">GET</span></td><td><code>/api/offers/{id}</code></td><td>Público</td><td>Detalle de una oferta.</td></tr>
+      <tr><td><span class="pill amber">POST</span></td><td><code>/api/offers</code></td><td>Negocio/Admin</td><td>Crea una publicación con validaciones.</td></tr>
+      <tr><td><span class="pill amber">PATCH</span></td><td><code>/api/offers/{id}</code></td><td>Dueño/Admin</td><td>Pausa o reactiva.</td></tr>
+      <tr><td><span class="pill coral">DELETE</span></td><td><code>/api/offers/{id}</code></td><td>Dueño/Admin</td><td>Elimina la publicación.</td></tr>
+      <tr><td><span class="pill">GET</span></td><td><code>/api/orders</code></td><td>Bearer</td><td>Pedidos según el rol.</td></tr>
+      <tr><td><span class="pill amber">POST</span></td><td><code>/api/orders</code></td><td>Cliente/Admin</td><td>Crea la reserva y descuenta cupo.</td></tr>
+      <tr><td><span class="pill amber">PATCH</span></td><td><code>/api/orders/{id}</code></td><td>Dueño/Negocio/Admin</td><td>Recoge o cancela.</td></tr>
+      <tr><td><span class="pill">GET</span></td><td><code>/api/donations</code></td><td>Público</td><td>Historial de donaciones.</td></tr>
+      <tr><td><span class="pill amber">POST</span></td><td><code>/api/donations</code></td><td>Negocio/Admin</td><td>Registra donación con conservación.</td></tr>
+      <tr><td><span class="pill amber">PATCH</span></td><td><code>/api/donations/{id}</code></td><td>Negocio/Org/Admin</td><td>Avanza la trazabilidad.</td></tr>
+      <tr><td><span class="pill">GET</span></td><td><code>/api/donation-requests</code></td><td>Público</td><td>Solicitudes de organizaciones.</td></tr>
+      <tr><td><span class="pill">GET</span></td><td><code>/api/impact/summary</code></td><td>Público</td><td>KPIs globales de impacto.</td></tr>
+      <tr><td><span class="pill">GET</span></td><td><code>/api/notifications</code></td><td>Público</td><td>Notificaciones de la demo.</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Ejemplo de reserva</h4>
+  <pre><code>POST /api/orders
+Authorization: Bearer &lt;token&gt;
+Content-Type: application/json
+
+{ "offerId": "o2", "qty": 1, "name": "Camila Rojas", "method": "Nequi" }
+
+201 Created
+{ "ok": true, "order": { "code": "RPL-6718", "status": "reserved", "total": 9900 } }</code></pre>
+
+  <div class="footer-note"><span>06 · API REST</span><span>19 endpoints · JSON · Bearer</span></div>
+</div>
+
+<!-- ================= 07 VALIDACIONES ================= -->
+<div class="page section" id="validaciones">
+  <span class="eyebrow">07 · Calidad</span>
+  <h2>Validaciones, permisos y errores</h2>
+  <p class="lead">Las reglas viven en la interfaz para dar feedback inmediato y en el servidor para proteger los datos.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h4>Validaciones de cliente</h4>
+      <ul>
+        <li>Correo con formato válido; contraseña de mínimo 6 caracteres.</li>
+        <li>Título ≤ 70, contenido obligatorio, descripción ≤ 140.</li>
+        <li>Precio normal ≥ 1.000 COP; precio REPLATO ≥ 500 y menor al normal.</li>
+        <li>Cantidad 1–50; peso 0,1–30 kg; horas de recogida obligatorias.</li>
+        <li>Reserva de 1–5 paquetes y nombre de quien recoge (≥ 2).</li>
+        <li>Donación de 1–100 kg y descripción mínima.</li>
+        <li>Los tres controles de conservación son obligatorios.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Validaciones de servidor</h4>
+      <ul>
+        <li>Rol, propiedad y estado antes de cada escritura.</li>
+        <li>Cliente no publica (<code>403</code>).</li>
+        <li>No se modifican pedidos de otra cuenta (<code>403</code>).</li>
+        <li>Sin cupo no hay reserva (<code>409</code>).</li>
+        <li>No se avanza una donación ya entregada (<code>409</code>).</li>
+        <li>Precios inconsistentes o controles incompletos (<code>422</code>).</li>
+        <li>JSON inválido (<code>400</code>) y recurso inexistente (<code>404</code>).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Matriz de permisos</h3>
+  <table>
+    <thead><tr><th>Acción</th><th style="width:12%">Cliente</th><th style="width:12%">Negocio</th><th style="width:14%">Organización</th><th style="width:12%">Admin</th></tr></thead>
+    <tbody>
+      <tr><td>Ver mercado, impacto y donaciones</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>Reservar y recoger</td><td class="check">✓</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+      <tr><td>Publicar, pausar y eliminar ofertas</td><td class="dash">—</td><td class="check">✓</td><td class="dash">—</td><td class="check">✓</td></tr>
+      <tr><td>Registrar donaciones</td><td class="dash">—</td><td class="check">✓</td><td class="dash">—</td><td class="check">✓</td></tr>
+      <tr><td>Avanzar trazabilidad</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+      <tr><td>Ver panel del negocio</td><td class="dash">—</td><td class="check">✓</td><td class="dash">—</td><td class="check">✓</td></tr>
+      <tr><td>Cambiar de negocio en el panel</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <span class="num">🔒</span>
+    <p><strong>Control de acceso visible:</strong> si un cliente abre <code>#/panel</code>, la app no muestra el formulario: explica que la zona es para negocios y ofrece cambiar de cuenta. La API, además, responde <code>403</code> si alguien intenta publicar sin permiso.</p>
+  </div>
+
+  <h3>Manejo de errores en la interfaz</h3>
+  <div class="grid-3">
+    <div class="card"><h4>Inline</h4><p>El formulario de login muestra el mensaje bajo los campos y marca <code>aria-invalid</code>.</p></div>
+    <div class="card"><h4>Toasts</h4><p>Las acciones asíncronas confirman el éxito o explican el fallo sin perder el contexto.</p></div>
+    <div class="card"><h4>Estados vacíos</h4><p>Mercado, pedidos, publicaciones y donaciones tienen un estado vacío con acción sugerida.</p></div>
+  </div>
+
+  <div class="footer-note"><span>07 · Validaciones y permisos</span><span>Cliente + servidor</span></div>
+</div>
+
+<!-- ================= 08 NEGOCIO ================= -->
+<div class="page section" id="negocio">
+  <span class="eyebrow">08 · Pitch</span>
+  <h2>Innovación y modelo de negocio</h2>
+
+  <div class="grid-3">
+    <div class="card dark">
+      <h4>1 · Paquete sorpresa</h4>
+      <p>El cliente no elige el contenido exacto: recibe lo mejor del día a un precio menor. El negocio vende rápido, sin armar catálogo nuevo.</p>
+    </div>
+    <div class="card dark">
+      <h4>2 · Índice de rescate</h4>
+      <p>Un indicador por negocio que mide qué porcentaje de lo publicado encontró comprador. Convierte el impacto en una métrica de gestión.</p>
+    </div>
+    <div class="card dark">
+      <h4>3 · Donación trazable</h4>
+      <p>Controles obligatorios de frío, empaque y fecha, más cuatro etapas verificables. La confianza se vuelve parte del producto.</p>
+    </div>
+  </div>
+
+  <h3>¿Cómo gana dinero REPLATO?</h3>
+  <table>
+    <thead><tr><th style="width:24%">Fuente</th><th style="width:18%">Precio</th><th>Qué incluye</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Comisión por pedido</strong></td><td>12%</td><td>Marketplace, QR, soporte y liquidación al negocio.</td></tr>
+      <tr><td><strong>Plan Impulso</strong></td><td>$49.000 / mes</td><td>Destacado en el mercado, alertas y reportes básicos.</td></tr>
+      <tr><td><strong>Plan Aliado</strong></td><td>$99.000 / mes</td><td>Comisión reducida, reportes avanzados y acompañamiento.</td></tr>
+      <tr><td><strong>Impacto corporativo</strong></td><td>A medida</td><td>Reportes de sostenibilidad para empresas y aliados.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="quote">“El negocio no paga por publicar: paga cuando vende. El modelo crece con el mismo éxito del negocio.”</div>
+
+  <h3>Elevator pitch</h3>
+  <div class="card">
+    <p><strong>Para</strong> negocios de comida que desechan excedentes y personas que buscan comida más económica, <strong>REPLATO</strong> es una plataforma web que convierte lo que sobra en paquetes sorpresa y donaciones trazables. <strong>A diferencia</strong> de una simple app de descuentos, medimos el impacto, verificamos la conservación y damos a cada rol exactamente lo que necesita. <strong>Ganamos</strong> una comisión por pedido y suscripciones para negocios que quieren crecer sin desperdiciar.</p>
+  </div>
+
+  <h3>Métricas de la demo</h3>
+  <div class="grid-4">
+    <div class="kpi"><strong>10</strong><span>ofertas publicadas</span></div>
+    <div class="kpi"><strong>61</strong><span>pedidos históricos</span></div>
+    <div class="kpi"><strong>8</strong><span>negocios aliados</span></div>
+    <div class="kpi"><strong>4</strong><span>organizaciones</span></div>
+  </div>
+
+  <div class="footer-note"><span>08 · Innovación y modelo de negocio</span><span>Comisión + suscripción + reportes</span></div>
+</div>
+
+<!-- ================= 09 RESPONSIVE ================= -->
+<div class="page section" id="responsive">
+  <span class="eyebrow">09 · Evidencia</span>
+  <h2>Vistas responsive</h2>
+  <p class="lead">Capturas reales de la aplicación en tres anchos: 1440 px (escritorio), 785 px (tablet) y 390 px (móvil).</p>
+
+  <div class="device-frame desktop">
+    <img class="shot desktop" src="evidencias/vista/01-home-desktop.png" alt="Inicio en escritorio" />
+    <div class="shot-label"><span>Inicio · 1440 px</span><span>Header, hero, problema y módulos</span></div>
+  </div>
+
+  <div class="grid-2" style="margin-top:12px">
+    <div class="device-frame">
+      <img class="shot tablet" src="evidencias/vista/10-home-tablet.png" alt="Inicio en tablet" />
+      <div class="shot-label"><span>Inicio · 785 px</span><span>Grid de dos columnas</span></div>
+    </div>
+    <div class="device-frame">
+      <img class="shot tablet" src="evidencias/vista/12-panel-tablet.png" alt="Panel en tablet" />
+      <div class="shot-label"><span>Panel · 785 px</span><span>KPIs y publicación</span></div>
+    </div>
+  </div>
+
+  <div class="gallery-mobile" style="margin-top:12px">
+    <div class="device-frame">
+      <img class="shot mobile" src="evidencias/vista/15-home-mobile.png" alt="Inicio en móvil" />
+      <div class="shot-label"><span>Inicio</span></div>
+    </div>
+    <div class="device-frame">
+      <img class="shot mobile" src="evidencias/vista/16-market-mobile.png" alt="Mercado en móvil" />
+      <div class="shot-label"><span>Mercado</span></div>
+    </div>
+    <div class="device-frame">
+      <img class="shot mobile" src="evidencias/vista/17-orders-mobile.png" alt="Pedidos en móvil" />
+      <div class="shot-label"><span>Pedidos</span></div>
+    </div>
+    <div class="device-frame">
+      <img class="shot mobile" src="evidencias/vista/19-impact-mobile.png" alt="Impacto en móvil" />
+      <div class="shot-label"><span>Impacto</span></div>
+    </div>
+    <div class="device-frame">
+      <img class="shot mobile" src="evidencias/vista/22-auth-mobile.png" alt="Acceso en móvil" />
+      <div class="shot-label"><span>Acceso</span></div>
+    </div>
+  </div>
+
+  <h3>Galería de escritorio</h3>
+  <div class="gallery-desktop">
+    <div><img class="shot desktop" src="evidencias/vista/02-market-desktop.png" alt="Mercado" /><div class="shot-label"><span>02 · Mercado</span><span>Filtros y ofertas</span></div></div>
+    <div><img class="shot desktop" src="evidencias/vista/03-orders-desktop.png" alt="Pedidos" /><div class="shot-label"><span>03 · Pedidos</span><span>QR y estados</span></div></div>
+    <div><img class="shot desktop" src="evidencias/vista/04-panel-desktop.png" alt="Panel" /><div class="shot-label"><span>04 · Panel</span><span>CRUD y rescate</span></div></div>
+    <div><img class="shot desktop" src="evidencias/vista/05-impact-desktop.png" alt="Impacto" /><div class="shot-label"><span>05 · Impacto</span><span>KPIs y gráficos</span></div></div>
+    <div><img class="shot desktop" src="evidencias/vista/06-donations-desktop.png" alt="Donaciones" /><div class="shot-label"><span>06 · Donaciones</span><span>Solicitudes</span></div></div>
+    <div><img class="shot desktop" src="evidencias/vista/07-plans-desktop.png" alt="Planes" /><div class="shot-label"><span>07 · Planes</span><span>Modelo de negocio</span></div></div>
+    <div><img class="shot desktop" src="evidencias/vista/08-auth-desktop.png" alt="Acceso" /><div class="shot-label"><span>08 · Acceso</span><span>Login y roles</span></div></div>
+    <div><img class="shot desktop" src="evidencias/vista/09-gate-desktop.png" alt="Control de acceso" /><div class="shot-label"><span>09 · Control de acceso</span><span>Permisos</span></div></div>
+    <div><img class="shot desktop" src="evidencias/vista/24-donations-nonprofit-desktop.png" alt="Donaciones para organización" /><div class="shot-label"><span>24 · Donaciones (ONG)</span><span>Vista de solo lectura</span></div></div>
+    <div><img class="shot desktop" src="evidencias/vista/11-market-tablet.png" alt="Mercado tablet" /><div class="shot-label"><span>11 · Mercado tablet</span><span>785 px</span></div></div>
+  </div>
+
+  <p style="margin-top:10px;font-size:8.4pt;color:var(--ink-mute)">Las capturas completas, sin recorte, están en <code>docs/evidencias/</code>. Las versiones de viewport usadas en este documento están en <code>docs/evidencias/vista/</code>.</p>
+
+  <div class="footer-note"><span>09 · Evidencia responsive</span><span>1440 · 785 · 390 px</span></div>
+</div>
+
+<!-- ================= 10 PRUEBAS ================= -->
+<div class="page section" id="pruebas">
+  <span class="eyebrow">10 · Evidencia</span>
+  <h2>Pruebas funcionales</h2>
+  <p class="lead">Recorrido ejecutado sobre la API real en <code>127.0.0.1:8124</code> y sobre el adaptador local. Sin errores de consola.</p>
+
+  <table>
+    <thead><tr><th style="width:30%">Prueba</th><th style="width:42%">Acción</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Login válido</td><td><code>negocio@replato.co</code> / <code>replato123</code></td><td>Token guardado, redirección al panel, rol correcto.</td></tr>
+      <tr><td>Login inválido</td><td>Correo mal formado y contraseña corta</td><td>Mensaje inline, <code>aria-invalid</code>, sin navegación.</td></tr>
+      <tr><td>Permiso de panel</td><td>Cliente abre <code>#/panel</code></td><td>Pantalla de acceso restringido con rol requerido.</td></tr>
+      <tr><td>Publicar oferta</td><td>Formulario completo del negocio</td><td>Oferta creada en SQLite, visible en el mercado.</td></tr>
+      <tr><td>Validación HTML5</td><td>Cantidad 0</td><td>Formulario inválido; el navegador bloquea el envío.</td></tr>
+      <tr><td>Pausar oferta</td><td>Botón de pausa en “Mis publicaciones”</td><td><code>active = false</code>, toast de confirmación.</td></tr>
+      <tr><td>Eliminar oferta</td><td>Confirmación “Sí, eliminar”</td><td>Oferta eliminada de SQLite y del estado local.</td></tr>
+      <tr><td>Reservar</td><td>Oferta o2, cantidad 1, nombre válido</td><td>Pedido creado, cupo descontado, QR generado.</td></tr>
+      <tr><td>Recoger</td><td>“Simular escaneo en el negocio”</td><td>Estado <code>picked</code>, impacto actualizado.</td></tr>
+      <tr><td>Cancelar</td><td>Reserva activa → confirmar</td><td>Estado <code>cancelled</code>, cupo devuelto.</td></tr>
+      <tr><td>Donar</td><td>Negocio, 8 kg, tres controles</td><td>Donación <code>DON-6694</code>, etapa 0, historial actualizado.</td></tr>
+      <tr><td>Controles incompletos</td><td>Enviar sin marcar los tres checks</td><td>Formulario inválido; no se envía.</td></tr>
+      <tr><td>Trazabilidad</td><td>Avanzar etapa de la donación</td><td>Etapa 0 → 1 con toast “Estado actualizado”.</td></tr>
+      <tr><td>API sin token</td><td><code>POST /api/orders</code></td><td><code>401</code> “Inicia sesión para continuar”.</td></tr>
+      <tr><td>API sin permiso</td><td>Cliente intenta <code>POST /api/offers</code></td><td><code>403</code> “Tu rol no tiene permiso”.</td></tr>
+      <tr><td>API con datos inválidos</td><td>Cantidad o precio fuera de rango</td><td><code>422</code> con mensaje de validación.</td></tr>
+      <tr><td>API con conflicto</td><td>Reservar sin cupo o repetir recogida</td><td><code>409</code> con mensaje de estado.</td></tr>
+      <tr><td>Rutas</td><td>9 rutas principales en 3 anchos</td><td>Render correcto, sin overflow horizontal ni errores.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-3">
+    <div class="card"><h4>Persistencia</h4><p>Los cambios sobreviven al recargar. En modo PHP se leen desde SQLite; en modo estático, desde <code>localStorage</code>.</p></div>
+    <div class="card"><h4>Consola</h4><p>Sin errores de JavaScript en el recorrido final. Los <code>4xx</code> de las pruebas negativas son respuestas esperadas del contrato.</p></div>
+    <div class="card"><h4>Responsive</h4><p>390 px, 785 px y 1440 px sin desbordamiento horizontal en las rutas principales.</p></div>
+  </div>
+
+  <div class="footer-note"><span>10 · Pruebas funcionales</span><span>API real + adaptador local</span></div>
+</div>
+
+<!-- ================= 11 RUBRICA ================= -->
+<div class="page section" id="rubrica">
+  <span class="eyebrow">11 · Evaluación</span>
+  <h2>Mapeo de la rúbrica</h2>
+  <p class="lead">Cada criterio del brief se traduce en evidencia concreta dentro de la aplicación y este documento.</p>
+
+  <table>
+    <thead><tr><th style="width:24%">Criterio</th><th style="width:8%">Peso</th><th>Evidencia</th><th style="width:12%">Dónde verlo</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Análisis y diseño</strong></td>
+        <td>3</td>
+        <td>Problema, objetivos, usuarios, módulos, pantallas, arquitectura, modelo de datos, innovaciones, modelo de negocio y pitch.</td>
+        <td>Inicio, este documento, README</td>
+      </tr>
+      <tr>
+        <td><strong>Funcionalidad</strong></td>
+        <td>4</td>
+        <td>6 módulos, 9 pantallas, login con 4 roles, CRUD persistente, reservas, QR, recogida, cancelación, donaciones, trazabilidad, impacto y planes.</td>
+        <td>Toda la app</td>
+      </tr>
+      <tr>
+        <td><strong>Datos y validaciones</strong></td>
+        <td>2</td>
+        <td>SQLite con 8 tablas, API REST, validaciones cliente/servidor, permisos por rol, códigos 400/401/403/404/409/422, estados vacíos y errores claros.</td>
+        <td>API, formularios, panel</td>
+      </tr>
+      <tr>
+        <td><strong>Exposición</strong></td>
+        <td>1</td>
+        <td>Elevator pitch integrado, recorrido demo con URLs, capturas en tres dispositivos, documento PDF y README reproducible.</td>
+        <td>Inicio, README, PDF</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Checklist del brief</h3>
+  <div class="grid-2">
+    <div class="card">
+      <h4>Requisitos cubiertos</h4>
+      <ul>
+        <li>Login y roles con permisos.</li>
+        <li>Mínimo 4 módulos y 5 pantallas: 6 y 9.</li>
+        <li>CRUD persistente de ofertas y pedidos.</li>
+        <li>Validaciones, mensajes y estados de error.</li>
+        <li>API REST con fetch, JSON y códigos HTTP.</li>
+        <li>PHP + SQL (SQLite) con MVC.</li>
+        <li>Diseño responsive en PC, tablet y móvil.</li>
+        <li>README, documentación y capturas.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Decisiones conscientes</h4>
+      <ul>
+        <li>Se usó un design system propio en lugar de Bootstrap.</li>
+        <li>Se usó un router y MVC propios en lugar de Laravel.</li>
+        <li>Los gráficos son SVG/CSS; los toasts y modales son propios.</li>
+        <li>Los iconos son SVG inline, sin Font Awesome.</li>
+        <li>Los pagos y el escaneo QR son simulados.</li>
+        <li>La autenticación es adecuada para demo, no para producción.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="quote">El objetivo no era acumular librerías, sino demostrar que el problema se entiende, que el flujo funciona y que los datos están protegidos.</div>
+
+  <div class="footer-note"><span>11 · Mapeo de la rúbrica</span><span>10 puntos</span></div>
+</div>
+
+<!-- ================= 12 EJECUTAR ================= -->
+<div class="page section" id="ejecutar">
+  <span class="eyebrow">12 · Reproducir</span>
+  <h2>Cómo ejecutar la demo</h2>
+
+  <h3>Opción A · PHP + SQLite (recomendada)</h3>
+  <p>Requiere PHP 8.0+ con <code>pdo_sqlite</code>. En XAMPP:</p>
+  <pre><code>cd "C:\ruta\al\proyecto"
+C:\xampp\php\php.exe -S 127.0.0.1:8124 server.php</code></pre>
+  <p>Abre <code>http://127.0.0.1:8124/</code>. La base se crea y se siembra automáticamente. Para reiniciar: detén el servidor y borra <code>api/data/replato.sqlite*</code>.</p>
+
+  <h3>Opción B · Servidor estático (localStorage)</h3>
+  <p>Sirve la carpeta con cualquier servidor estático y abre <code>index.html</code>. La app detecta que no hay API y usa el adaptador local con el mismo contrato.</p>
+  <pre><code>python -m http.server 8123
+# abre http://localhost:8123/</code></pre>
+
+  <h3>Cuentas demo</h3>
+  <table>
+    <thead><tr><th>Rol</th><th>Correo</th><th>Contraseña</th><th>Atajo</th></tr></thead>
+    <tbody>
+      <tr><td>Cliente</td><td><code>cliente@replato.co</code></td><td><code>replato123</code></td><td><code>?rol=cliente</code></td></tr>
+      <tr><td>Negocio</td><td><code>negocio@replato.co</code></td><td><code>replato123</code></td><td><code>?rol=negocio</code></td></tr>
+      <tr><td>Organización</td><td><code>ong@replato.co</code></td><td><code>replato123</code></td><td><code>?rol=organizacion</code></td></tr>
+      <tr><td>Administrador</td><td><code>admin@replato.co</code></td><td><code>replato123</code></td><td><code>?rol=admin</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Recorrido sugerido para la exposición (5 minutos)</h3>
+  <ol>
+    <li><strong>Inicio:</strong> problema, propuesta y módulos (30 s).</li>
+    <li><strong>Mercado:</strong> filtrar, abrir una oferta y reservar (60 s).</li>
+    <li><strong>Pedidos:</strong> mostrar QR y simular la recogida (45 s).</li>
+    <li><strong>Panel:</strong> entrar como negocio, publicar, pausar y eliminar (75 s).</li>
+    <li><strong>Donaciones:</strong> registrar una donación con controles y avanzar la trazabilidad (60 s).</li>
+    <li><strong>Impacto y planes:</strong> KPIs, reporte CSV y modelo de ingresos (45 s).</li>
+    <li><strong>Cierre:</strong> elevator pitch y aprendizaje (30 s).</li>
+  </ol>
+
+  <div class="callout">
+    <span class="num">↻</span>
+    <p><strong>Si algo falla en la presentación:</strong> usa <code>?reset=1</code> para reiniciar la demo local. En modo PHP, reinicia el servidor y borra la base para volver a la semilla.</p>
+  </div>
+
+  <h3>Publicación en GitHub</h3>
+  <pre><code>git init
+git add .
+git commit -m "REPLATO: plataforma web de rescate de alimentos"
+git branch -M main
+git remote add origin https://github.com/USUARIO/replato.git
+git push -u origin main</code></pre>
+
+  <div class="footer-note"><span>12 · Cómo ejecutar</span><span>REPLATO · 2026</span></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B2E23" />
+  <title>REPLATO — Lo que sobra para unos, es una oportunidad para otros</title>
+  <meta name="description" content="REPLATO conecta negocios con excedentes de comida con personas y organizaciones que pueden aprovecharlos. Tecnología, impacto social y negocio en una sola plataforma." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230B2E23'/%3E%3Ccircle cx='50' cy='54' r='26' fill='none' stroke='%23D8F27C' stroke-width='7'/%3E%3Cpath d='M50 46c0-10 8-16 16-16 0 10-6 16-16 16z' fill='%23FFB020'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app">Saltar al contenido</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#/" aria-label="REPLATO, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M8 26c0 9.4 7.2 15 16 15s16-5.6 16-15" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            <path d="M24 22c0-8 6.5-13 13-13 0 8-5 13-13 13Z" fill="#FFB020"/>
+            <path d="M24 22c0-5-4-9-9-9 0 5 3.5 9 9 9Z" fill="#D8F27C"/>
+            <circle cx="24" cy="27" r="2.6" fill="#D8F27C"/>
+          </svg>
+        </span>
+        <span class="brand-word">replato<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="#/" data-nav="home">Inicio</a>
+        <a href="#/mercado" data-nav="mercado">Mercado</a>
+        <a href="#/impacto" data-nav="impacto">Impacto</a>
+        <a href="#/donaciones" data-nav="donaciones">Donaciones</a>
+        <a href="#/planes" data-nav="planes">Planes</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="icon-btn orders-btn" href="#/pedidos" aria-label="Mis pedidos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1.2 12.2a1 1 0 0 1-1 1.1H5.8a1 1 0 0 1-1-1.1L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="badge" id="ordersBadge" hidden>0</span>
+        </a>
+        <button class="icon-btn bell-btn" id="bellBtn" aria-label="Notificaciones" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+          <span class="badge" id="notifBadge" hidden>0</span>
+        </button>
+        <div class="profile-slot" id="profileSlot"></div>
+        <a class="btn btn-primary btn-sm header-cta" href="#/panel">Publicar excedente</a>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="notif-panel" id="notifPanel" hidden>
+      <div class="notif-head">
+        <strong>Notificaciones</strong>
+        <button class="link-btn" data-action="read-all">Marcar leídas</button>
+      </div>
+      <div class="notif-list" id="notifList"></div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav aria-label="Navegación móvil">
+      <a href="#/" data-nav="home">Inicio</a>
+      <a href="#/mercado" data-nav="mercado">Mercado</a>
+      <a href="#/pedidos" data-nav="pedidos">Mis pedidos</a>
+      <a href="#/panel" data-nav="panel">Panel del negocio</a>
+      <a href="#/impacto" data-nav="impacto">Impacto</a>
+      <a href="#/donaciones" data-nav="donaciones">Donaciones</a>
+      <a href="#/planes" data-nav="planes">Planes</a>
+    </nav>
+    <a class="btn btn-amber btn-block" href="#/panel">Publicar excedente</a>
+    <div class="mobile-account" id="mobileAccount"></div>
+  </div>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M8 26c0 9.4 7.2 15 16 15s16-5.6 16-15" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              <path d="M24 22c0-8 6.5-13 13-13 0 8-5 13-13 13Z" fill="#FFB020"/>
+              <path d="M24 22c0-5-4-9-9-9 0 5 3.5 9 9 9Z" fill="#D8F27C"/>
+              <circle cx="24" cy="27" r="2.6" fill="#D8F27C"/>
+            </svg>
+          </span>
+          <span class="brand-word light">replato<span class="brand-dot">.</span></span>
+        </a>
+        <p>Lo que sobra para unos, puede ser una oportunidad para otros.</p>
+        <span class="footer-tag">Tecnología · Impacto social · Negocio</span>
+      </div>
+      <div>
+        <h4>Plataforma</h4>
+        <a href="#/mercado">Mercado de oportunidades</a>
+        <a href="#/pedidos">Reservas y pedidos</a>
+        <a href="#/impacto">Impacto y estadísticas</a>
+        <a href="#/donaciones">Donaciones comunitarias</a>
+      </div>
+      <div>
+        <h4>Negocios</h4>
+        <a href="#/panel">Panel del negocio</a>
+        <a href="#/planes">Planes y comisiones</a>
+        <a href="#/planes">Reportes de impacto</a>
+        <a href="#/panel">Publicar excedente</a>
+      </div>
+      <div>
+        <h4>Proyecto</h4>
+        <a href="docs/REPLATO-Documentacion.html">Documentación y evidencias</a>
+        <a href="docs/REPLATO-Documentacion.pdf">Documento PDF</a>
+        <button class="link-btn light" data-action="open-pitch">Elevator pitch</button>
+        <button class="link-btn light" data-action="reset-demo">Reiniciar demo</button>
+        <span class="footer-note">Demo académica. Datos de ejemplo con persistencia local o SQLite.</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 REPLATO · Hecho para un futuro sin desperdicio.</span>
+      <span>Bogotá, Colombia · hola@replato.co</span>
+    </div>
+  </footer>
+
+  <div class="modal-root" id="modalRoot" hidden></div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="assets/qrcode.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/config.js"></script>
+  <script src="assets/api.js"></script>
+  <script src="assets/view-auth.js"></script>
+  <script src="assets/view-home.js"></script>
+  <script src="assets/view-market.js"></script>
+  <script src="assets/view-orders.js"></script>
+  <script src="assets/view-panel.js"></script>
+  <script src="assets/view-impact.js"></script>
+  <script src="assets/view-donations.js"></script>
+  <script src="assets/view-plans.js"></script>
+</body>
+</html>

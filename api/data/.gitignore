@@ -1,0 +1,5 @@
+# La base se genera sola al iniciar la API.
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.log

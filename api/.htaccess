@@ -1,0 +1,15 @@
+# REPLATO API en Apache/XAMPP
+# Las peticiones /api/offers, /api/orders, etc. se resuelven con index.php.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Nunca exponer la base SQLite ni los datos de ejemplo.
+<FilesMatch "\.(sqlite|sqlite3|json|log)$">
+  Require all denied
+</FilesMatch>
+
+Options -Indexes

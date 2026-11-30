@@ -1,0 +1,14 @@
+# Base SQLite generada automáticamente por la API
+api/data/*.sqlite
+api/data/*.sqlite-wal
+api/data/*.sqlite-shm
+
+# Registros y archivos temporales
+*.log
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Temporales de captura o pruebas
+_temp/
+_*.html
