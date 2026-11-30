@@ -6,6 +6,10 @@ REPLATO es una plataforma web que conecta negocios de comida con excedentes con 
 
 > Demo académica. Todos los datos son ficticios. Fecha de entrega: **01/12/2026**.
 
+**Demo en vivo:** <https://racheldashla-cpu.github.io/replato/> · **Repositorio:** <https://github.com/racheldashla-cpu/replato>
+
+La demo en vivo usa persistencia local del navegador. El backend real PHP + SQLite se ejecuta en local con las instrucciones de la sección 2.
+
 ---
 
 ## 1. Problema y propuesta
