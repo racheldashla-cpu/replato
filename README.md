@@ -379,7 +379,7 @@ git init
 git add .
 git commit -m "REPLATO: plataforma web de rescate de alimentos"
 git branch -M main
-git remote add origin https://github.com/USUARIO/replato.git
+git remote add origin https://github.com/racheldashla-cpu/replato.git
 git push -u origin main
 ```
 
